@@ -1,0 +1,58 @@
+# ExoCore Mining Events
+#
+# Multipliers use 1.0 as the normal value:
+# 1.5 = 50% extra
+# 2.0 = double
+#
+# treasure-base-chance is a decimal chance per mined node:
+# 0.002 = 0.2%
+
+mining-events:
+  base-player-xp-per-node: 2
+
+  bossbar:
+    enabled: true
+    style: SOLID
+    title: '&6&lMINING EVENT &8» &f{event} &8- &f{time}'
+
+    colors:
+      mining-rush: GREEN
+      experience-frenzy: BLUE
+      loot-surge: YELLOW
+      treasure-hunt: PURPLE
+      fortune-festival: PINK
+
+  mining-rush:
+    mining-xp-multiplier: 1.5
+    player-xp-multiplier: 1.0
+    loot-multiplier: 1.0
+    treasure-chance-multiplier: 1.0
+    treasure-base-chance: 0.0
+
+  experience-frenzy:
+    mining-xp-multiplier: 1.0
+    player-xp-multiplier: 2.0
+    loot-multiplier: 1.0
+    treasure-chance-multiplier: 1.0
+    treasure-base-chance: 0.0
+
+  loot-surge:
+    mining-xp-multiplier: 1.0
+    player-xp-multiplier: 1.0
+    loot-multiplier: 2.0
+    treasure-chance-multiplier: 1.0
+    treasure-base-chance: 0.0
+
+  treasure-hunt:
+    mining-xp-multiplier: 1.0
+    player-xp-multiplier: 1.0
+    loot-multiplier: 1.0
+    treasure-chance-multiplier: 2.0
+    treasure-base-chance: 0.002
+
+  fortune-festival:
+    mining-xp-multiplier: 1.25
+    player-xp-multiplier: 1.25
+    loot-multiplier: 1.25
+    treasure-chance-multiplier: 1.5
+    treasure-base-chance: 0.001

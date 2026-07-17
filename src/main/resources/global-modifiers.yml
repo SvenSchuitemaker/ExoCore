@@ -1,0 +1,16 @@
+# ExoCore Global Modifiers
+#
+# These values are always active and stack with one Forge Event
+# and one Mining Event.
+#
+# Multipliers:
+# 1.0 = normal
+# 1.5 = 50% extra
+# 2.0 = double
+
+global-modifiers:
+  mining-xp-multiplier: 1.0
+  player-xp-multiplier: 1.0
+  loot-multiplier: 1.0
+  treasure-chance-multiplier: 1.0
+  forge-success-bonus: 0.0

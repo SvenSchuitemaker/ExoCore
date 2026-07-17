@@ -1,0 +1,548 @@
+equipment:
+  unbreakable: true
+  experience:
+    base: 50
+    linear: 35
+    quadratic: 15
+  tiers:
+    leather:
+      required-mining-level: 10
+      materials:
+        weapon: WOODEN_SWORD
+        helmet: LEATHER_HELMET
+        chestplate: LEATHER_CHESTPLATE
+        leggings: LEATHER_LEGGINGS
+        boots: LEATHER_BOOTS
+      names:
+        weapon: '&6&lLEATHER EXO BLADE'
+        helmet: '&6&lLEATHER EXO HELMET'
+        chestplate: '&6&lLEATHER EXO CHESTPLATE'
+        leggings: '&6&lLEATHER EXO LEGGINGS'
+        boots: '&6&lLEATHER EXO BOOTS'
+    chain:
+      required-mining-level: 30
+      materials:
+        weapon: STONE_SWORD
+        helmet: CHAINMAIL_HELMET
+        chestplate: CHAINMAIL_CHESTPLATE
+        leggings: CHAINMAIL_LEGGINGS
+        boots: CHAINMAIL_BOOTS
+      names:
+        weapon: '&7&lCHAIN EXO BLADE'
+        helmet: '&7&lCHAIN EXO HELMET'
+        chestplate: '&7&lCHAIN EXO CHESTPLATE'
+        leggings: '&7&lCHAIN EXO LEGGINGS'
+        boots: '&7&lCHAIN EXO BOOTS'
+    gold:
+      required-mining-level: 45
+      materials:
+        weapon: GOLDEN_SWORD
+        helmet: GOLDEN_HELMET
+        chestplate: GOLDEN_CHESTPLATE
+        leggings: GOLDEN_LEGGINGS
+        boots: GOLDEN_BOOTS
+      names:
+        weapon: '&e&lGOLD EXO BLADE'
+        helmet: '&e&lGOLD EXO HELMET'
+        chestplate: '&e&lGOLD EXO CHESTPLATE'
+        leggings: '&e&lGOLD EXO LEGGINGS'
+        boots: '&e&lGOLD EXO BOOTS'
+    diamond:
+      required-mining-level: 70
+      materials:
+        weapon: DIAMOND_SWORD
+        helmet: DIAMOND_HELMET
+        chestplate: DIAMOND_CHESTPLATE
+        leggings: DIAMOND_LEGGINGS
+        boots: DIAMOND_BOOTS
+      names:
+        weapon: '&b&lDIAMOND EXO BLADE'
+        helmet: '&b&lDIAMOND EXO HELMET'
+        chestplate: '&b&lDIAMOND EXO CHESTPLATE'
+        leggings: '&b&lDIAMOND EXO LEGGINGS'
+        boots: '&b&lDIAMOND EXO BOOTS'
+    netherite:
+      required-mining-level: 90
+      materials:
+        weapon: NETHERITE_SWORD
+        helmet: NETHERITE_HELMET
+        chestplate: NETHERITE_CHESTPLATE
+        leggings: NETHERITE_LEGGINGS
+        boots: NETHERITE_BOOTS
+      names:
+        weapon: '&5&lNETHERITE EXO BLADE'
+        helmet: '&5&lNETHERITE EXO HELMET'
+        chestplate: '&5&lNETHERITE EXO CHESTPLATE'
+        leggings: '&5&lNETHERITE EXO LEGGINGS'
+        boots: '&5&lNETHERITE EXO BOOTS'
+equipment-enchantments:
+  critical-strike:
+    max-level: 5
+    base-success-rate: 82.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 25.0
+    rarity: rare
+  execute:
+    max-level: 5
+    base-success-rate: 80.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 25.0
+    rarity: rare
+  rampage:
+    max-level: 5
+    base-success-rate: 78.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 22.0
+    rarity: common
+  berserker:
+    max-level: 5
+    base-success-rate: 78.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 22.0
+    rarity: rare
+  plasma-edge:
+    max-level: 5
+    base-success-rate: 72.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 18.0
+    rarity: epic
+  armor-piercing:
+    max-level: 5
+    base-success-rate: 70.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 18.0
+    rarity: rare
+  chain-lightning:
+    max-level: 5
+    base-success-rate: 65.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 15.0
+    rarity: legendary
+  shockwave:
+    max-level: 5
+    base-success-rate: 70.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 18.0
+    rarity: rare
+  cleave:
+    max-level: 5
+    base-success-rate: 72.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 18.0
+    rarity: rare
+  meteor-strike:
+    max-level: 5
+    base-success-rate: 55.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 10.0
+    rarity: mythic
+  void-pulse:
+    max-level: 5
+    base-success-rate: 68.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 15.0
+    rarity: epic
+  life-steal:
+    max-level: 5
+    base-success-rate: 62.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 12.0
+    rarity: legendary
+  soul-harvest:
+    max-level: 5
+    base-success-rate: 70.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 16.0
+    rarity: epic
+  hunter:
+    max-level: 5
+    base-success-rate: 85.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 30.0
+    rarity: common
+  duelist:
+    max-level: 5
+    base-success-rate: 80.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 25.0
+    rarity: common
+  frostbite:
+    max-level: 5
+    base-success-rate: 75.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 20.0
+    rarity: rare
+  venom:
+    max-level: 5
+    base-success-rate: 72.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 18.0
+    rarity: rare
+  disarm:
+    max-level: 5
+    base-success-rate: 65.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 15.0
+    rarity: common
+  final-blow:
+    max-level: 5
+    base-success-rate: 68.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 15.0
+    rarity: common
+  reinforced:
+    max-level: 5
+    base-success-rate: 85.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 30.0
+    rarity: rare
+  energy-shield:
+    max-level: 5
+    base-success-rate: 72.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 18.0
+    rarity: epic
+  last-stand:
+    max-level: 5
+    base-success-rate: 68.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 15.0
+    rarity: epic
+  plasma-resistance:
+    max-level: 5
+    base-success-rate: 78.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 22.0
+    rarity: common
+  earthquake:
+    max-level: 5
+    base-success-rate: 65.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 15.0
+    rarity: common
+  thorns-pulse:
+    max-level: 5
+    base-success-rate: 70.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 18.0
+    rarity: common
+  regeneration-core:
+    max-level: 5
+    base-success-rate: 68.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 15.0
+    rarity: rare
+  guardian:
+    max-level: 5
+    base-success-rate: 75.0
+    success-loss-per-level: 8.0
+    minimum-success-rate: 20.0
+    rarity: rare
+  emergency-barrier:
+    max-level: 5
+    base-success-rate: 58.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 10.0
+    rarity: legendary
+  unbreakable-will:
+    max-level: 5
+    base-success-rate: 50.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 8.0
+    rarity: mythic
+  night-vision:
+    max-level: 1
+    base-success-rate: 90.0
+    success-loss-per-level: 0.0
+    minimum-success-rate: 90.0
+    rarity: common
+  target-scanner:
+    max-level: 5
+    base-success-rate: 75.0
+    success-loss-per-level: 5.0
+    minimum-success-rate: 20.0
+    rarity: common
+  threat-detection:
+    max-level: 5
+    base-success-rate: 72.0
+    success-loss-per-level: 5.0
+    minimum-success-rate: 18.0
+    rarity: common
+  experience-sensor:
+    max-level: 5
+    base-success-rate: 68.0
+    success-loss-per-level: 6.0
+    minimum-success-rate: 15.0
+    rarity: common
+  oxygen-recycler:
+    max-level: 5
+    base-success-rate: 80.0
+    success-loss-per-level: 5.0
+    minimum-success-rate: 25.0
+    rarity: common
+  mind-shield:
+    max-level: 5
+    base-success-rate: 68.0
+    success-loss-per-level: 6.0
+    minimum-success-rate: 15.0
+    rarity: common
+  treasure-vision:
+    max-level: 5
+    base-success-rate: 60.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 10.0
+    rarity: legendary
+  reactive-armor:
+    max-level: 5
+    base-success-rate: 65.0
+    success-loss-per-level: 6.0
+    minimum-success-rate: 12.0
+    rarity: rare
+  core-overload:
+    max-level: 5
+    base-success-rate: 55.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 10.0
+    rarity: epic
+  damage-converter:
+    max-level: 5
+    base-success-rate: 62.0
+    success-loss-per-level: 6.0
+    minimum-success-rate: 12.0
+    rarity: common
+  guardian-pulse:
+    max-level: 5
+    base-success-rate: 58.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 10.0
+    rarity: common
+  speed-boost:
+    max-level: 5
+    base-success-rate: 78.0
+    success-loss-per-level: 5.0
+    minimum-success-rate: 25.0
+    rarity: rare
+  mining-aura:
+    max-level: 5
+    base-success-rate: 68.0
+    success-loss-per-level: 6.0
+    minimum-success-rate: 15.0
+    rarity: rare
+  kinetic-charge:
+    max-level: 5
+    base-success-rate: 65.0
+    success-loss-per-level: 6.0
+    minimum-success-rate: 12.0
+    rarity: common
+  adrenaline:
+    max-level: 5
+    base-success-rate: 67.0
+    success-loss-per-level: 6.0
+    minimum-success-rate: 15.0
+    rarity: common
+  phase-step:
+    max-level: 5
+    base-success-rate: 55.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 8.0
+    rarity: epic
+  momentum:
+    max-level: 5
+    base-success-rate: 72.0
+    success-loss-per-level: 5.0
+    minimum-success-rate: 20.0
+    rarity: common
+  stability:
+    max-level: 5
+    base-success-rate: 78.0
+    success-loss-per-level: 5.0
+    minimum-success-rate: 25.0
+    rarity: common
+  energy-reserve:
+    max-level: 5
+    base-success-rate: 62.0
+    success-loss-per-level: 6.0
+    minimum-success-rate: 12.0
+    rarity: common
+  feather-core:
+    max-level: 5
+    base-success-rate: 82.0
+    success-loss-per-level: 5.0
+    minimum-success-rate: 30.0
+    rarity: rare
+  double-jump:
+    max-level: 5
+    base-success-rate: 60.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 10.0
+    rarity: legendary
+  rocket-jump:
+    max-level: 5
+    base-success-rate: 52.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 8.0
+    rarity: legendary
+  shock-landing:
+    max-level: 5
+    base-success-rate: 65.0
+    success-loss-per-level: 6.0
+    minimum-success-rate: 12.0
+    rarity: common
+  magnet:
+    max-level: 5
+    base-success-rate: 72.0
+    success-loss-per-level: 5.0
+    minimum-success-rate: 20.0
+    rarity: rare
+  trailblazer:
+    max-level: 5
+    base-success-rate: 68.0
+    success-loss-per-level: 6.0
+    minimum-success-rate: 15.0
+    rarity: common
+  lava-walker:
+    max-level: 5
+    base-success-rate: 58.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 10.0
+    rarity: common
+  gravity-control:
+    max-level: 5
+    base-success-rate: 55.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 8.0
+    rarity: epic
+  dash:
+    max-level: 5
+    base-success-rate: 60.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 10.0
+    rarity: epic
+  void-step:
+    max-level: 5
+    base-success-rate: 48.0
+    success-loss-per-level: 7.0
+    minimum-success-rate: 6.0
+    rarity: mythic
+equipment-enchantment-conflicts:
+  weapon:
+  - - execute
+    - final-blow
+  - - berserker
+    - duelist
+  - - frostbite
+    - venom
+  - - plasma-edge
+    - void-pulse
+  - - cleave
+    - chain-lightning
+    - meteor-strike
+  - - life-steal
+    - soul-harvest
+  - - disarm
+    - shockwave
+  - - critical-strike
+    - armor-piercing
+  armor:
+  - - energy-shield
+    - emergency-barrier
+  - - last-stand
+    - unbreakable-will
+  - - regeneration-core
+    - damage-converter
+  - - thorns-pulse
+    - earthquake
+  - - guardian
+    - guardian-pulse
+  helmet:
+  - - target-scanner
+    - threat-detection
+  - - experience-sensor
+    - treasure-vision
+  leggings:
+  - - speed-boost
+    - momentum
+  - - adrenaline
+    - kinetic-charge
+  - - phase-step
+    - stability
+  boots:
+  - - double-jump
+    - rocket-jump
+  - - dash
+    - void-step
+  - - shock-landing
+    - feather-core
+  - - lava-walker
+    - trailblazer
+equipment-effects:
+  weapon:
+    critical-strike:
+      chance-per-level: 0.02
+      damage-per-level: 0.2
+    execute:
+      health-threshold: 0.3
+      damage-per-level: 0.1
+    berserker:
+      health-threshold: 0.35
+      damage-per-level: 0.08
+    hunter:
+      damage-per-level: 0.06
+    duelist:
+      damage-per-level: 0.05
+    final-blow:
+      health-threshold: 0.15
+      damage-per-level: 0.15
+    armor-piercing:
+      damage-per-level: 0.04
+    rampage:
+      damage-per-stack: 0.03
+      duration-ms: 4000
+    plasma-edge:
+      chance-per-level: 0.015
+      flat-damage-per-level: 1.5
+    frostbite:
+      chance-per-level: 0.02
+    venom:
+      chance-per-level: 0.015
+    life-steal:
+      chance-per-level: 0.015
+      heal-fraction-per-level: 0.03
+    shockwave:
+      chance-per-level: 0.012
+    cleave:
+      chance-per-level: 0.018
+    chain-lightning:
+      chance-per-level: 0.012
+    meteor-strike:
+      chance-per-level: 0.008
+    void-pulse:
+      chance-per-level: 0.01
+    disarm:
+      chance-per-level: 0.006
+  armor:
+    reinforced:
+      reduction-per-level: 0.025
+      minimum-damage-multiplier: 0.55
+    plasma-resistance:
+      reduction-per-level: 0.04
+    energy-shield:
+      chance-per-level: 0.008
+      cooldown-ms: 6000
+    regeneration-core:
+      chance-per-level: 0.008
+    last-stand:
+      health-threshold: 0.25
+      cooldown-ms: 15000
+    emergency-barrier:
+      cooldown-ms: 30000
+    unbreakable-will:
+      cooldown-ms: 60000
+  chestplate:
+    reactive-armor:
+      chance-per-level: 0.012
+    damage-converter:
+      chance-per-level: 0.008
+  boots:
+    feather-core:
+      reduction-per-level: 0.15

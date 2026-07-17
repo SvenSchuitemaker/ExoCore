@@ -1,0 +1,252 @@
+# ExoCore Enchantment Forge, animation, powerup and dust settings.
+# This file is loaded and reloaded together with config.yml.
+
+enchantment-dust:
+  # GLOWSTONE_DUST fits the magical dust theme and remains easy to recognize.
+  material: GLOWSTONE_DUST
+  name: '&d&lEnchantment Dust &8[&a+{percent}%&8]'
+
+  # Individual dust items may contain a percentage from 1 through 15.
+  minimum-percent: 1
+  maximum-percent: 15
+
+  # Total bonus that may be added during one Enchantment Forge session.
+  # Final success rates are always capped at 100%.
+  maximum-total-bonus: 100
+
+  lore:
+    - '&7Adds &a+{percent}% &7success chance'
+    - '&7to every visible enchantment.'
+    - ''
+    - '&7Throw this dust into an active'
+    - '&dEnchantment Forge &7before choosing.'
+
+enchantment-pit:
+  enabled: true
+  
+  # Maximale afstand waarop een item door de forge wordt geaccepteerd.
+  activation-radius: 10
+  
+  # Aantal keuzes dat rondom de speler verschijnt.
+  option-count: 8
+  
+  # Hoe vaak de animaties worden bijgewerkt.
+  animation-step-ticks: 1
+  particle-interval-ticks: 2
+  
+  # Hoelang het ingegooide item naar de forge vliegt.
+  absorb-duration-ticks: 30
+  
+  # Afstand van de enchantment-opties tot het midden.
+  option-radius: 5.0
+  
+  # Hoogte van de zwevende enchantment-items.
+  option-height: 1.15
+  
+  # Grootte van de enchantment-items.
+  option-item-scale: 1.8
+  
+  # Hoogte van de tekst ten opzichte van het enchantment-item.
+  option-text-y-offset: 1.35
+  
+  # Grootte van de tekst.
+  option-text-scale: 1.0
+  
+  # Maximale afstand waarop displays worden gerenderd.
+  option-view-range: 48.0
+  
+  # Grootte van het klikgebied van een enchantment-optie.
+  option-hitbox-size: 3.0
+  
+  # Verticale positie van het klikgebied.
+  option-hitbox-y-offset: 0.65
+  
+  # Draaien en zweven van de enchantment-opties.
+  option-rotation:
+    enabled: true
+    speed-degrees-per-tick: 6.0
+    
+    bob-enabled: true
+    bob-height: 0.1
+    bob-speed: 0.12
+  
+  # Animatie nadat een enchantment is gekozen.
+  enchant-animation:
+    # Aantal kopieën van het enchantment-icoon.
+    item-count: 10
+    
+    # Vertraging tussen het lanceren van elk icoon.
+    launch-delay-ticks: 4
+    
+    # Tijd waarin de iconen naar het item vliegen.
+    fly-in-duration-ticks: 18
+    
+    # Grootte van de rondvliegende iconen.
+    item-scale: 0.65
+    
+    # Radius van de cirkel rondom het item.
+    orbit-radius: 1.35
+
+    # Extra radius for every additional enchantment group.
+    orbit-radius-step: 0.22
+    
+    # Hoogte van de cirkel rondom het item.
+    orbit-height: 0.15
+
+    # Extra height for every additional enchantment group.
+    orbit-height-step: 0.18
+    
+    # Hoelang de iconen rondom het item draaien.
+    orbit-duration-ticks: 65
+    
+    # Snelheid van het ronddraaien.
+    orbit-speed: 0.12
+    
+    # Kleinste radius tijdens het naar binnen bewegen.
+    minimum-orbit-radius: 0.45
+    
+    # Vertraging voordat succes of failure wordt getoond.
+    result-delay-ticks: 8
+    
+    success:
+      collapse-duration-ticks: 12
+    
+    failure:
+      explosion-duration-ticks: 16
+      outward-distance: 4.5
+  
+  powerups:
+    enabled: true
+    
+    # Procentuele kans dat er een powerup tussen de opties verschijnt.
+    appearance-chance: 8.0
+    
+    # Maximaal aantal powerups per reeks keuzes.
+    maximum-per-roll: 1
+    
+    perfect-roll:
+      enabled: true
+      weight: 18
+      icon: NETHER_STAR
+      display-name: '&a&lPERFECT ROLL'
+    
+    all-in:
+      enabled: true
+      weight: 5
+      icon: END_CRYSTAL
+      display-name: '&c&lALL IN'
+    
+    double-tap:
+      enabled: true
+      weight: 18
+      icon: ECHO_SHARD
+      display-name: '&b&lDOUBLE TAP'
+    
+    reroll:
+      enabled: true
+      weight: 25
+      icon: RECOVERY_COMPASS
+      display-name: '&e&lREROLL'
+    
+    overdrive:
+      enabled: true
+      weight: 5
+      icon: NETHERITE_UPGRADE_SMITHING_TEMPLATE
+      display-name: '&5&lOVERDRIVE'
+    
+    sloppy-seconds:
+      enabled: true
+      weight: 12
+      icon: RABBIT_FOOT
+      display-name: '&6&lSLOPPY SECONDS'
+    
+    w:
+      enabled: true
+      weight: 17
+      icon: TOTEM_OF_UNDYING
+      display-name: '&d&lW'
+  forges:
+    default:
+      world: world
+      x: 92.48628817212277
+      y: 83.0
+      z: -20.485242745553943
+      yaw: -92.59608
+      pitch: 90.0
+
+
+# The pit shows the configured number of random enchantments that are not maxed yet.
+# Success + fail is always 100%.
+
+
+enchantment-rarities:
+  common:
+    display-name: '&fCommon'
+    weight: 100
+    success-rate-modifier: 0.0
+  rare:
+    display-name: '&9Rare'
+    weight: 60
+    success-rate-modifier: -5.0
+  epic:
+    display-name: '&5Epic'
+    weight: 30
+    success-rate-modifier: -10.0
+  legendary:
+    display-name: '&6Legendary'
+    weight: 12
+    success-rate-modifier: -15.0
+  mythic:
+    display-name: '&dMythic'
+    weight: 4
+    success-rate-modifier: -20.0
+
+enchantment-pity:
+  bonus-per-failure: 2.0
+  guaranteed-after-failures: 5
+
+enchantment-items:
+  protection-rune:
+    material: ECHO_SHARD
+    name: '&b&lEnchantment Protection Rune'
+    lore:
+      - '&7Protects the next failed attempt.'
+      - '&7No Energy or item level is consumed.'
+  purification-crystal:
+    material: AMETHYST_SHARD
+    name: '&d&lPurification Crystal'
+    lore:
+      - '&7Throw into an active forge and choose'
+      - '&7an enchantment to remove completely.'
+  extractor:
+    material: PRISMARINE_SHARD
+    name: '&3&lEnchantment Extractor'
+    lore:
+      - '&7Extracts one enchantment into a book.'
+      - '&7The source item loses the enchantment.'
+
+forge-events:
+  bossbar:
+    enabled: true
+
+    # Available styles: SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20.
+    style: SOLID
+
+    # Placeholders: {event}, {event_key}, {time}, {hours}, {minutes}, {seconds}.
+    title: '&d&lFORGE EVENT &8» &f{event} &8- &f{time}'
+
+    # Available colors: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE.
+    colors:
+      enchantment-surge: PURPLE
+      powerup-rush: BLUE
+      dust-storm: YELLOW
+      mythic-window: PINK
+
+  enchantment-surge:
+    success-bonus: 10.0
+  powerup-rush:
+    chance-multiplier: 2.0
+  dust-storm:
+    bonus-multiplier: 1.5
+  mythic-window:
+    high-rarity-weight-multiplier: 3.0

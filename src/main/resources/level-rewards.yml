@@ -1,0 +1,9 @@
+# Player Mining Level rewards configured through /exocoreadmin.
+#
+# Rewards are available for levels 2, 3, 4, 5 and then every 5 levels.
+# ItemStack data is written automatically when an administrator saves the GUI.
+
+settings:
+  maximum-configurable-level: 100
+
+rewards: {}

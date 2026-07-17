@@ -1,0 +1,129 @@
+# ExoCore configuration
+#
+# ExoCore automatically:
+# - connects to the configured MySQL server;
+# - creates the configured database when it does not exist;
+# - creates all required tables when they do not exist.
+#
+# The configured MySQL user must have permission to create databases.
+# When that is not allowed by your host, create the database manually once.
+#
+# Never commit real production credentials to a public Git repository.
+# General server, database, world, mine and scoreboard settings.
+
+database:
+  host: ExoCore.lets.game
+  port: 3306
+  name: exocore
+  username: root
+  password: jphuumfdl4vc4ptr
+  use-ssl: false
+
+worlds:
+  ship-world: exocore_ships
+  ship-spacing: 3000
+  ship-y: 120
+
+spawn:
+  world: world
+  x: 0.5
+  y: 100.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+  is-set: false
+
+scoreboard:
+  enabled: true
+  refresh-ticks: 20
+  title: '&b&lEXOCORE'
+  no-mine: None
+  lines:
+  - '&7&m----------------'
+  - '&fPlayer: &b{player}'
+  - '&fMine: &b{mine}'
+  - ' '
+  - '&fMining Level: &b{level}'
+  - '&fMining XP: &b{xp}&7/&b{xp_required}'
+  - '  '
+  - '&fPickaxe Level: &b{pickaxe_level}'
+  - '&fPickaxe XP: &b{pickaxe_xp}&7/&b{pickaxe_xp_required}'
+  - '&fCredits: &6{credits}'
+  - '   '
+  - '&7&m----------------'
+
+mining:
+  replacement-block: STONE
+
+mines:
+  coal:
+    required-level: 1
+    respawn-seconds: 10
+    mining-experience: 2
+    pickaxe-experience: 1
+    credit-drop:
+      chance-percent: 0.03
+      minimum: 1
+      maximum: 1
+    title: '&8&lCOAL MINE'
+    subtitle: '&7Mining Level {level} Area'
+  
+  iron:
+    required-level: 10
+    respawn-seconds: 20
+    mining-experience: 4
+    pickaxe-experience: 3
+    credit-drop:
+      chance-percent: 0.05
+      minimum: 1
+      maximum: 1
+    title: '&f&lIRON MINE'
+    subtitle: '&7Mining Level {level} Area'
+  
+  lapis:
+    required-level: 30
+    respawn-seconds: 25
+    mining-experience: 6
+    pickaxe-experience: 6
+    credit-drop:
+      chance-percent: 0.07
+      minimum: 1
+      maximum: 2
+    title: '&9&lLAPIS MINE'
+    subtitle: '&7Mining Level {level} Area'
+  
+  redstone:
+    required-level: 50
+    respawn-seconds: 30
+    mining-experience: 8
+    pickaxe-experience: 10
+    credit-drop:
+      chance-percent: 0.1
+      minimum: 1
+      maximum: 2
+    title: '&c&lREDSTONE MINE'
+    subtitle: '&7Mining Level {level} Area'
+  
+  gold:
+    required-level: 70
+    respawn-seconds: 40
+    mining-experience: 12
+    pickaxe-experience: 16
+    credit-drop:
+      chance-percent: 0.15
+      minimum: 1
+      maximum: 3
+    title: '&6&lGOLD MINE'
+    subtitle: '&7Mining Level {level} Area'
+  
+  diamond:
+    required-level: 90
+    respawn-seconds: 60
+    mining-experience: 18
+    pickaxe-experience: 25
+    credit-drop:
+      chance-percent: 0.2
+      minimum: 1
+      maximum: 4
+    title: '&b&lDIAMOND MINE'
+    subtitle: '&7Mining Level {level} Area'

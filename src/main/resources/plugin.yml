@@ -1,0 +1,164 @@
+name: ExoCore
+version: 1.0.0
+main: com.svenschuitemaker.exocore.ExoCorePlugin
+api-version: '1.21'
+author: Sven Schuitemaker
+description: Custom mining, ships, pickaxes and enchantments plugin for ExoCore.
+commands:
+  exocore:
+    description: Main ExoCore administration command.
+    usage: /exocore
+    permission: exocore.admin
+  mineadmin:
+    description: Creates and manages ExoCore mining regions.
+    usage: /mineadmin <pos1|pos2|create|delete|list>
+    permission: exocore.mineadmin
+  ship:
+    description: Opens or teleports to the player's ship.
+    usage: /ship
+    permission: exocore.ship
+  spawn:
+    description: Teleports the player to the ExoCore spawn.
+    usage: /spawn
+    permission: exocore.spawn
+  setspawn:
+    description: Sets the ExoCore spawn location.
+    usage: /setspawn
+    permission: exocore.setspawn
+  profile:
+    description: Shows an ExoCore player profile.
+    usage: /profile [player]
+    permission: exocore.profile
+  pickaxe:
+    description: Gives or manages ExoCore pickaxes.
+    usage: /pickaxe <give|info> [player]
+    permission: exocore.pickaxe
+  extract:
+    description: Extracts Equipment Energy from a held Exo Pickaxe, Weapon or Armor
+      item.
+    usage: /extract <amount|all>
+    permission: exocore.extract
+  xp:
+    description: Gives ExoCore Pickaxe XP or Mining XP items.
+    usage: /xp give <mining|pickaxe|player> <player> <amount>
+    aliases:
+    - exoxp
+    permission: exocore.xp.admin
+  level:
+    description: Gives or sets a player's ExoCore Mining Level.
+    usage: /level <give|set> <player> <amount>
+    aliases:
+    - exolevel
+    permission: exocore.level.admin
+  enchantingpit:
+    description: Configures the ExoCore Enchantment Forge.
+    usage: /enchantingpit <setforge|deleteforge|list|status> [name]
+    aliases:
+    - enchantpit
+    permission: exocore.enchantingpit.admin
+  enchantdust:
+    description: Gives Enchantment Dust with a configurable success-rate bonus.
+    usage: /enchantdust give <player> <1-15> [amount]
+    permission: exocore.enchantdust.admin
+  enchantments:
+    description: Opens the custom ExoCore enchantments overview.
+    usage: /enchantments
+    aliases:
+    - enchants
+    permission: exocore.enchantments
+  equipment:
+    description: Gives tiered Exo weapons and armor.
+    usage: /equipment give <player> <leather|chain|gold|diamond|netherite> <weapon|helmet|chestplate|leggings|boots>
+    permission: exocore.equipment.admin
+  enchantitem:
+    description: Gives Enchantment Forge utility items.
+    usage: /enchantitem give <player> <protection-rune|purification-crystal|extractor>
+      [amount]
+    permission: exocore.enchantitem.admin
+  forgeevent:
+    description: Controls server-wide Enchantment Forge events.
+    usage: /forgeevent <start|stop|status>
+    permission: exocore.forgeevent.admin
+  miningevent:
+    description: Controls server-wide Mining Events.
+    usage: /miningevent <start|stop|status>
+    permission: exocore.miningevent.admin
+  exocoreadmin:
+    description: Opens the complete ExoCore administration GUI.
+    usage: /exocoreadmin
+    aliases:
+    - enchantadmin
+    - enchantitems
+    permission: exocore.admin.gui
+permissions:
+  exocore.admin:
+    description: Gives access to all ExoCore administration features.
+    default: op
+    children:
+      exocore.mineadmin: true
+      exocore.setspawn: true
+      exocore.pickaxe: true
+      exocore.xp.admin: true
+      exocore.level.admin: true
+      exocore.enchantingpit.admin: true
+      exocore.enchantdust.admin: true
+      exocore.profile.others: true
+      exocore.enchantitem.admin: true
+      exocore.forgeevent.admin: true
+      exocore.miningevent.admin: true
+      exocore.admin.gui: true
+  exocore.mineadmin:
+    description: Allows management of ExoCore mine regions.
+    default: op
+  exocore.ship:
+    description: Allows use of the ship command.
+    default: true
+  exocore.spawn:
+    description: Allows teleporting to the ExoCore spawn.
+    default: true
+  exocore.setspawn:
+    description: Allows setting the ExoCore spawn.
+    default: op
+  exocore.profile:
+    description: Allows viewing an ExoCore profile.
+    default: true
+  exocore.profile.others:
+    description: Allows viewing another player's ExoCore profile.
+    default: op
+  exocore.pickaxe:
+    description: Allows use of administrative pickaxe commands.
+    default: op
+  exocore.extract:
+    description: Allows extracting Equipment Energy from Exo Pickaxes, Weapons and
+      Armor.
+    default: true
+  exocore.xp.admin:
+    description: Allows giving Pickaxe XP and Mining XP items.
+    default: op
+  exocore.level.admin:
+    description: Allows giving and setting player Mining Levels.
+    default: op
+  exocore.enchantingpit.admin:
+    description: Allows configuration of the Enchantment Forge.
+    default: op
+  exocore.enchantdust.admin:
+    description: Allows giving Enchantment Dust items.
+    default: op
+  exocore.enchantments:
+    description: Allows opening the custom enchantments overview.
+    default: true
+  exocore.equipment.admin:
+    description: Allows giving Exo weapons and armor.
+    default: op
+  exocore.enchantitem.admin:
+    description: Allows giving enchantment utility items.
+    default: op
+  exocore.forgeevent.admin:
+    description: Allows controlling Forge Events.
+    default: op
+  exocore.miningevent.admin:
+    description: Allows controlling Mining Events.
+    default: op
+  exocore.admin.gui:
+    description: Allows opening the complete ExoCore admin GUI.
+    default: op

@@ -1,0 +1,7 @@
+/target/
+/.idea/
+/.vscode/
+*.iml
+*.log
+.DS_Store
+src/main/resources/config-production.yml
