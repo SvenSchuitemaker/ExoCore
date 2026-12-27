@@ -180,6 +180,26 @@ enchantment-pit:
 
 
 enchantment-rarities:
+  simple:
+    display-name: '&fSimple'
+    weight: 100
+    success-rate-modifier: 0.0
+  uncommon:
+    display-name: '&aUncommon'
+    weight: 75
+    success-rate-modifier: -3.0
+  elite:
+    display-name: '&9Elite'
+    weight: 45
+    success-rate-modifier: -7.0
+  ultimate:
+    display-name: '&eUltimate'
+    weight: 25
+    success-rate-modifier: -10.0
+  godly:
+    display-name: '&cGodly'
+    weight: 4
+    success-rate-modifier: -20.0
   common:
     display-name: '&fCommon'
     weight: 100

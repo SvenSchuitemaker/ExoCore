@@ -289,9 +289,9 @@ public final class MineService {
 
         Material originalMaterial = block.getType();
 
-        int fortuneLevel = pickaxeService.enchantmentLevel(
+        int fortuneLevel = pickaxeService.activeEnchantmentLevel(
                 pickaxe,
-                PickaxeEnchantment.FORTUNE);
+                PickaxeEnchantment.ORE_HARVEST);
 
         int amount = 1 + fortuneLevel / 4;
 
@@ -300,7 +300,7 @@ public final class MineService {
                 fortuneLevel
                         * plugin.getConfig().getDouble(
                                 "pickaxe-enchantments."
-                                        + "fortune."
+                                        + "ore-harvest."
                                         + "bonus-chance-per-level",
                                 0.06D));
 
@@ -310,12 +310,12 @@ public final class MineService {
             amount++;
         }
 
-        int luckyLevel = pickaxeService.enchantmentLevel(
+        int luckyLevel = pickaxeService.activeEnchantmentLevel(
                 pickaxe,
-                PickaxeEnchantment.LUCKY_MINER);
+                PickaxeEnchantment.LUCKY);
 
         if (rollLevelChance(
-                PickaxeEnchantment.LUCKY_MINER,
+                PickaxeEnchantment.LUCKY,
                 luckyLevel,
                 "chance-per-level",
                 0.006D)) {
@@ -323,7 +323,7 @@ public final class MineService {
                     1,
                     plugin.getConfig().getInt(
                             "pickaxe-enchantments."
-                                    + "lucky-miner."
+                                    + "lucky."
                                     + "bonus-drops",
                             2));
         }
@@ -334,10 +334,10 @@ public final class MineService {
         );
 
         boolean autoSmelt = rollLevelChance(
-                PickaxeEnchantment.AUTO_SMELT,
-                pickaxeService.enchantmentLevel(
+                PickaxeEnchantment.FORGE_HEART,
+                pickaxeService.activeEnchantmentLevel(
                         pickaxe,
-                        PickaxeEnchantment.AUTO_SMELT),
+                        PickaxeEnchantment.FORGE_HEART),
                 "chance-per-level",
                 0.08D);
 
@@ -354,17 +354,9 @@ public final class MineService {
                 reward,
                 block.getLocation());
 
-        int experienceBoostLevel = pickaxeService.enchantmentLevel(
-                pickaxe,
-                PickaxeEnchantment.EXPERIENCE_BOOST);
-
-        double xpMultiplier = 1.0D
-                + experienceBoostLevel
-                        * plugin.getConfig().getDouble(
-                                "pickaxe-enchantments."
-                                        + "experience-boost."
-                                        + "bonus-per-level",
-                                0.08D);
+        double xpMultiplier = 1.0D + enchantBonus(pickaxe, PickaxeEnchantment.EXPERIENCE, 0.05D)
+                + enchantBonus(pickaxe, PickaxeEnchantment.KNOWLEDGE_SURGE, 0.06D)
+                + enchantBonus(pickaxe, PickaxeEnchantment.STELLAR_INSIGHT, 0.08D);
 
         long miningXp = Math.max(
                 1L,
@@ -390,7 +382,7 @@ public final class MineService {
 
         pickaxeService.addMiningProgress(
                 player,
-                pickaxeExperience(type)
+                boostedPickaxeExperience(pickaxe, type)
         );
 
         /*
@@ -448,12 +440,12 @@ public final class MineService {
             MineRegion mine,
             MineType type,
             Map<BlockKey, Block> nodes) {
-        int explosive = pickaxeService.enchantmentLevel(
+        int explosive = pickaxeService.activeEnchantmentLevel(
                 pickaxe,
-                PickaxeEnchantment.EXPLOSIVE);
+                PickaxeEnchantment.SHATTER);
 
         if (rollActivation(
-                PickaxeEnchantment.EXPLOSIVE,
+                PickaxeEnchantment.SHATTER,
                 explosive)) {
             int radius = Math.min(
                     3,
@@ -475,18 +467,18 @@ public final class MineService {
             }
         }
 
-        int laser = pickaxeService.enchantmentLevel(
+        int laser = pickaxeService.activeEnchantmentLevel(
                 pickaxe,
-                PickaxeEnchantment.LASER);
+                PickaxeEnchantment.BLOCKBREAKER);
 
         if (rollActivation(
-                PickaxeEnchantment.LASER,
+                PickaxeEnchantment.BLOCKBREAKER,
                 laser)) {
             int length = Math.max(
                     2,
                     plugin.getConfig().getInt(
                             "pickaxe-enchantments."
-                                    + "laser.base-length",
+                                    + "blockbreaker.base-length",
                             4) + laser / 2);
 
             Vector direction = player.getEyeLocation()
@@ -512,18 +504,18 @@ public final class MineService {
             }
         }
 
-        int jackhammer = pickaxeService.enchantmentLevel(
+        int jackhammer = pickaxeService.activeEnchantmentLevel(
                 pickaxe,
-                PickaxeEnchantment.JACKHAMMER);
+                PickaxeEnchantment.FRACTURE);
 
         if (rollActivation(
-                PickaxeEnchantment.JACKHAMMER,
+                PickaxeEnchantment.FRACTURE,
                 jackhammer)) {
             int verticalRange = Math.max(
                     3,
                     plugin.getConfig().getInt(
                             "pickaxe-enchantments."
-                                    + "jackhammer."
+                                    + "fracture."
                                     + "vertical-range",
                             12) + jackhammer);
 
@@ -549,18 +541,18 @@ public final class MineService {
             }
         }
 
-        int drill = pickaxeService.enchantmentLevel(
+        int drill = pickaxeService.activeEnchantmentLevel(
                 pickaxe,
-                PickaxeEnchantment.DRILL);
+                PickaxeEnchantment.POWERBALL);
 
         if (rollActivation(
-                PickaxeEnchantment.DRILL,
+                PickaxeEnchantment.POWERBALL,
                 drill)) {
             int depth = Math.max(
                     2,
                     plugin.getConfig().getInt(
                             "pickaxe-enchantments."
-                                    + "drill.base-depth",
+                                    + "powerball.base-depth",
                             3) + drill / 2);
 
             Vector direction = horizontalCardinal(
@@ -648,6 +640,18 @@ public final class MineService {
                         : -1);
     }
 
+    private long boostedPickaxeExperience(ItemStack pickaxe, MineType type) {
+        double base = pickaxeExperience(type);
+        double exact = base * (1.0D + enchantBonus(pickaxe, PickaxeEnchantment.ENERGY_FLOW, 0.08D));
+        long whole = (long) Math.floor(exact);
+        return whole < Long.MAX_VALUE && ThreadLocalRandom.current().nextDouble() < exact - whole ? whole + 1 : whole;
+    }
+
+    private double enchantBonus(ItemStack pickaxe, PickaxeEnchantment enchantment, double fallback) {
+        return pickaxeService.activeEnchantmentLevel(pickaxe, enchantment)
+                * Math.max(0.0D, plugin.getConfig().getDouble("pickaxe-enchantments." + enchantment.key() + ".bonus-per-level", fallback));
+    }
+
     private boolean rollActivation(
             PickaxeEnchantment enchantment,
             int level) {
@@ -703,12 +707,12 @@ public final class MineService {
             Player player,
             ItemStack pickaxe,
             Location location) {
-        int level = pickaxeService.enchantmentLevel(
+        int level = pickaxeService.activeEnchantmentLevel(
                 pickaxe,
-                PickaxeEnchantment.GEM_FINDER);
+                PickaxeEnchantment.CRYSTAL_SEEKER);
 
         if (!rollLevelChance(
-                PickaxeEnchantment.GEM_FINDER,
+                PickaxeEnchantment.CRYSTAL_SEEKER,
                 level,
                 "chance-per-level",
                 0.004D)) {
@@ -733,12 +737,12 @@ public final class MineService {
     private void rewardCreditFinder(
             Player player,
             ItemStack pickaxe) {
-        int level = pickaxeService.enchantmentLevel(
+        int level = pickaxeService.activeEnchantmentLevel(
                 pickaxe,
-                PickaxeEnchantment.CREDIT_FINDER);
+                PickaxeEnchantment.CREDIT_PULSE);
 
         if (!rollLevelChance(
-                PickaxeEnchantment.CREDIT_FINDER,
+                PickaxeEnchantment.CREDIT_PULSE,
                 level,
                 "chance-per-level",
                 0.001D)) {
@@ -749,7 +753,7 @@ public final class MineService {
                 1L,
                 plugin.getConfig().getLong(
                         "pickaxe-enchantments."
-                                + "credit-finder."
+                                + "credit-pulse."
                                 + "minimum-credits",
                         1L));
 
@@ -757,7 +761,7 @@ public final class MineService {
                 minimumCredits,
                 plugin.getConfig().getLong(
                         "pickaxe-enchantments."
-                                + "credit-finder."
+                                + "credit-pulse."
                                 + "maximum-credits",
                         3L));
 
@@ -781,16 +785,16 @@ public final class MineService {
             Player player,
             ItemStack pickaxe,
             Location location) {
-        int level = pickaxeService.enchantmentLevel(
+        int level = pickaxeService.activeEnchantmentLevel(
                 pickaxe,
-                PickaxeEnchantment.TREASURE_HUNTER
+                PickaxeEnchantment.COSMIC_LUCK
         );
 
         double chancePerLevel = Math.max(
                 0.0D,
                 plugin.getConfig().getDouble(
                         "pickaxe-enchantments."
-                                + "treasure-hunter."
+                                + "cosmic-luck."
                                 + "chance-per-level",
                         0.001D
                 )
@@ -842,12 +846,12 @@ public final class MineService {
     private void triggerEnergySurge(
             Player player,
             ItemStack pickaxe) {
-        int level = pickaxeService.enchantmentLevel(
+        int level = pickaxeService.activeEnchantmentLevel(
                 pickaxe,
-                PickaxeEnchantment.ENERGY_SURGE);
+                PickaxeEnchantment.MOMENTUM);
 
         if (!rollLevelChance(
-                PickaxeEnchantment.ENERGY_SURGE,
+                PickaxeEnchantment.MOMENTUM,
                 level,
                 "chance-per-level",
                 0.01D)) {
@@ -858,15 +862,15 @@ public final class MineService {
                 20,
                 plugin.getConfig().getInt(
                         "pickaxe-enchantments."
-                                + "energy-surge."
+                                + "momentum."
                                 + "duration-ticks",
                         100));
 
         int amplifier = Math.max(
                 0,
                 Math.min(
-                        4,
-                        level / 3));
+                        10,
+                        8 + level / 2));
 
         player.addPotionEffect(
                 new PotionEffect(
@@ -879,7 +883,7 @@ public final class MineService {
 
         player.sendMessage(
                 color(
-                        "&bEnergy Surge activated!"));
+                        "&bMomentum activated!"));
     }
 
     private void rewardRareCredits(

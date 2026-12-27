@@ -1,6 +1,7 @@
 package com.svenschuitemaker.exocore.enchant.gui;
 
 import com.svenschuitemaker.exocore.enchant.EnchantmentRarity;
+import com.svenschuitemaker.exocore.enchant.PickaxeEnchantment;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -217,7 +218,7 @@ public final class EnchantmentGuiService {
 
         List<String> lore = new ArrayList<>();
         lore.add("&7Applicable to: &f" + viewedCategory.displayName());
-        lore.add("&7Maximum Level: &b" + definition.maxLevel());
+        lore.add("&7Maximum Level: &b" + (viewedCategory == EnchantmentCategory.PICKAXE ? plugin.getConfig().getInt("pickaxe-enchantments." + definition.key() + ".max-level", definition.maxLevel()) : definition.maxLevel()));
         lore.add("&7Rarity: " + rarity.color() + formatRarity(rarity));
         lore.add(" ");
         lore.add("&fEffect:");
@@ -225,6 +226,19 @@ public final class EnchantmentGuiService {
                 .map(line -> "&7" + line)
                 .toList());
 
+        if (viewedCategory == EnchantmentCategory.PICKAXE) {
+            PickaxeEnchantment node = PickaxeEnchantment.parse(definition.key());
+            String path = "pickaxe-enchantments." + node.key() + ".prerequisites";
+            List<String> parents = plugin.getConfig().contains(path) ? plugin.getConfig().getStringList(path) : node.prerequisites();
+            lore.add(" ");
+            lore.add("&eUnlock requirements:");
+            if (parents.isEmpty()) lore.add(node.tier() == EnchantmentRarity.SIMPLE ? "&7Available from the start" : "&cInvalid tree configuration");
+            for (String parentKey : parents) {
+                PickaxeEnchantment parent = PickaxeEnchantment.parse(parentKey);
+                if (parent == null) lore.add("&cInvalid prerequisite: " + parentKey);
+                else lore.add("&7" + parent.displayName() + " &b" + plugin.getConfig().getInt("pickaxe-enchantments." + parent.key() + ".max-level", parent.defaultMaxLevel()) + " (max)");
+            }
+        }
         if (!conflicts.isEmpty()) {
             lore.add(" ");
             lore.add("&c&lCannot combine with:");
@@ -247,6 +261,7 @@ public final class EnchantmentGuiService {
             EnchantmentDefinition definition,
             EnchantmentCategory category
     ) {
+        if (category == EnchantmentCategory.PICKAXE) return PickaxeEnchantment.parse(definition.key()).tier();
         String section = category == EnchantmentCategory.PICKAXE
                 ? "pickaxe-enchantments."
                 : "equipment-enchantments.";

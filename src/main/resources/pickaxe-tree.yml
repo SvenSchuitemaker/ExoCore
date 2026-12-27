@@ -1,0 +1,150 @@
+# ExoCore's original pickaxe tree. Each prerequisite must reach its configured max level.
+# Only Simple nodes may have no prerequisites. Old pickaxe.yml data is retained separately.
+pickaxe-enchantments:
+  maximum-nodes-per-activation: 64
+  efficiency:
+    max-level: 5
+    prerequisites: []
+    base-success-rate: 90.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 35.0
+    haste-per-level: 1
+    effect-duration-ticks: 60
+  heavy-efficiency:
+    max-level: 5
+    prerequisites: ['efficiency']
+    base-success-rate: 84.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 31.0
+    haste-per-level: 1
+  absolute-efficiency:
+    max-level: 6
+    prerequisites: ['heavy-efficiency']
+    base-success-rate: 78.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 27.0
+    haste-per-level: 1
+  momentous-efficiency:
+    max-level: 6
+    prerequisites: ['absolute-efficiency']
+    base-success-rate: 72.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 23.0
+    haste-per-level: 1
+  momentum:
+    max-level: 5
+    prerequisites: ['momentous-efficiency']
+    base-success-rate: 66.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 19.0
+    chance-per-level: 0.012
+    duration-ticks: 100
+  blockbreaker:
+    max-level: 5
+    prerequisites: []
+    base-success-rate: 90.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 35.0
+    activation-chance-base: 0.005
+    activation-chance-per-level: 0.008
+    base-length: 3
+  fracture:
+    max-level: 6
+    prerequisites: ['blockbreaker']
+    base-success-rate: 84.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 31.0
+    activation-chance-base: 0.006
+    activation-chance-per-level: 0.006
+    vertical-range: 5
+  shatter:
+    max-level: 6
+    prerequisites: ['fracture']
+    base-success-rate: 78.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 27.0
+    activation-chance-base: 0.005
+    activation-chance-per-level: 0.006
+  powerball:
+    max-level: 5
+    prerequisites: ['shatter']
+    base-success-rate: 72.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 23.0
+    activation-chance-base: 0.004
+    activation-chance-per-level: 0.005
+    base-depth: 3
+  experience:
+    max-level: 5
+    prerequisites: []
+    base-success-rate: 90.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 35.0
+    bonus-per-level: 0.05
+  knowledge-surge:
+    max-level: 5
+    prerequisites: ['experience']
+    base-success-rate: 84.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 31.0
+    bonus-per-level: 0.06
+  stellar-insight:
+    max-level: 5
+    prerequisites: ['energy-flow']
+    base-success-rate: 66.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 19.0
+    bonus-per-level: 0.08
+  energy-flow:
+    max-level: 5
+    prerequisites: ['knowledge-surge']
+    base-success-rate: 78.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 27.0
+    bonus-per-level: 0.08
+  lucky:
+    max-level: 3
+    prerequisites: []
+    base-success-rate: 90.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 35.0
+    chance-per-level: 0.025
+    bonus-drops: 1
+  ore-harvest:
+    max-level: 5
+    prerequisites: ['lucky']
+    base-success-rate: 84.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 31.0
+    bonus-chance-per-level: 0.05
+  crystal-seeker:
+    max-level: 5
+    prerequisites: ['ore-harvest']
+    base-success-rate: 78.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 27.0
+    chance-per-level: 0.003
+  credit-pulse:
+    max-level: 5
+    prerequisites: ['crystal-seeker']
+    base-success-rate: 72.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 23.0
+    chance-per-level: 0.001
+    minimum-credits: 1
+    maximum-credits: 3
+    message: '&6&lCREDIT PULSE &8» &7You found &6{amount} Credits&7!'
+  cosmic-luck:
+    max-level: 6
+    prerequisites: ['credit-pulse']
+    base-success-rate: 66.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 19.0
+    chance-per-level: 0.001
+  forge-heart:
+    max-level: 5
+    prerequisites: ['cosmic-luck', 'momentum']
+    base-success-rate: 60.0
+    success-loss-per-level: 4.0
+    minimum-success-rate: 15.0
+    chance-per-level: 0.1

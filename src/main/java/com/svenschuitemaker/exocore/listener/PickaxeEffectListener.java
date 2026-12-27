@@ -37,26 +37,15 @@ public final class PickaxeEffectListener implements Listener {
             return;
         }
 
-        int efficiencyLevel = pickaxeService.enchantmentLevel(
-                pickaxe,
-                PickaxeEnchantment.EFFICIENCY
-        );
-
-        if (efficiencyLevel <= 0) {
-            return;
+        double points = 0.0D;
+        for (PickaxeEnchantment enchantment : new PickaxeEnchantment[] {
+                PickaxeEnchantment.EFFICIENCY, PickaxeEnchantment.HEAVY_EFFICIENCY,
+                PickaxeEnchantment.ABSOLUTE_EFFICIENCY, PickaxeEnchantment.MOMENTOUS_EFFICIENCY }) {
+            points += pickaxeService.activeEnchantmentLevel(pickaxe, enchantment)
+                    * Math.max(0, plugin.getConfig().getDouble("pickaxe-enchantments." + enchantment.key() + ".haste-per-level", 1.0D));
         }
-
-        int levelsPerAmplifier = Math.max(
-                1,
-                plugin.getConfig().getInt(
-                        "pickaxe-enchantments.efficiency.levels-per-haste-amplifier",
-                        4
-                )
-        );
-        int amplifier = Math.max(
-                0,
-                Math.min(4, (efficiencyLevel - 1) / levelsPerAmplifier)
-        );
+        if (points <= 0) return;
+        int amplifier = Math.max(0, Math.min(7, (int) ((points - 1) / 3)));
         int duration = Math.max(
                 10,
                 plugin.getConfig().getInt(
