@@ -5,6 +5,7 @@ import com.svenschuitemaker.exocore.config.ConfigManager;
 import com.svenschuitemaker.exocore.enchant.EnchantmentDustService;
 import com.svenschuitemaker.exocore.enchant.EnchantmentItemService;
 import com.svenschuitemaker.exocore.enchant.EnchantmentRarity;
+import com.svenschuitemaker.exocore.enchant.PickaxeEnchantment;
 import com.svenschuitemaker.exocore.enchant.ForgeEventService;
 import com.svenschuitemaker.exocore.mine.MiningEventService;
 import com.svenschuitemaker.exocore.event.EventDataService;
@@ -638,10 +639,10 @@ public final class EnchantmentAdminGuiService {
                         Material.NETHER_STAR,
                         rarity.color() + "&lRarity: " + formatRarity(rarity),
                         List.of(
-                                "&7Left click: next rarity",
-                                "&7Right click: previous rarity",
+                                category == EnchantmentCategory.PICKAXE ? "&7Tier is fixed by the enchantment tree" : "&7Left click: next rarity",
+                                category == EnchantmentCategory.PICKAXE ? "&7Edit prerequisites in pickaxe-tree.yml" : "&7Right click: previous rarity",
                                 "",
-                                "&8Common → Rare → Epic",
+                                category == EnchantmentCategory.PICKAXE ? "&8Simple → Uncommon → Elite" : "&8Common → Rare → Epic",
                                 "&8→ Legendary → Mythic"
                         )
                 )
@@ -1048,13 +1049,14 @@ public final class EnchantmentAdminGuiService {
             EnchantmentCategory category,
             int direction
     ) {
+        if (category == EnchantmentCategory.PICKAXE) return; // tier is part of the tree definition
         EnchantmentRarity current = rarity(
                 definition,
                 category
         );
 
-        EnchantmentRarity[] values = EnchantmentRarity.values();
-        int index = current.ordinal() + direction;
+        EnchantmentRarity[] values = {EnchantmentRarity.COMMON, EnchantmentRarity.RARE, EnchantmentRarity.EPIC, EnchantmentRarity.LEGENDARY, EnchantmentRarity.MYTHIC};
+        int index = java.util.Arrays.asList(values).indexOf(current) + direction;
 
         if (index < 0) {
             index = values.length - 1;
@@ -1420,6 +1422,7 @@ public final class EnchantmentAdminGuiService {
             EnchantmentDefinition definition,
             EnchantmentCategory category
     ) {
+        if (category == EnchantmentCategory.PICKAXE) return PickaxeEnchantment.parse(definition.key()).tier();
         return EnchantmentRarity.parse(
                 plugin.getConfig().getString(
                         enchantmentBasePath(
@@ -1463,7 +1466,7 @@ public final class EnchantmentAdminGuiService {
 
                 if (plugin.getConfig().contains(path)) {
                     return new ProcSetting(
-                            ConfigManager.PICKAXE,
+                            ConfigManager.PICKAXE_TREE,
                             path,
                             key,
                             plugin.getConfig().getDouble(path)
@@ -1548,7 +1551,7 @@ public final class EnchantmentAdminGuiService {
 
     private String configFile(EnchantmentCategory category) {
         return category == EnchantmentCategory.PICKAXE
-                ? ConfigManager.PICKAXE
+                ? ConfigManager.PICKAXE_TREE
                 : ConfigManager.EQUIPMENT;
     }
 

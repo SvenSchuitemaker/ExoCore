@@ -1,6 +1,8 @@
 package com.svenschuitemaker.exocore.pickaxe;
 
 import com.svenschuitemaker.exocore.enchant.PickaxeEnchantment;
+import com.svenschuitemaker.exocore.enchant.PickaxeTreeRules;
+import java.util.Arrays;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -44,7 +46,7 @@ public final class PickaxeService {
                     enchantment,
                     new NamespacedKey(
                             plugin,
-                            "enchant_" + enchantment.key().replace('-', '_')
+                            "tree_enchant_" + enchantment.key().replace('-', '_')
                     )
             );
         }
@@ -204,8 +206,34 @@ public final class PickaxeService {
             ItemStack item,
             PickaxeEnchantment enchantment
     ) {
-        return enchantmentLevel(item, enchantment)
-                < maxEnchantmentLevel(enchantment);
+        return isExoPickaxe(item) && enchantment != null
+                && enchantmentLevel(item, enchantment) < maxEnchantmentLevel(enchantment)
+                && isUnlocked(item, enchantment);
+    }
+
+    public List<String> prerequisites(PickaxeEnchantment enchantment) {
+        String path = "pickaxe-enchantments." + enchantment.key() + ".prerequisites";
+        if (!plugin.getConfig().contains(path)) return enchantment.prerequisites();
+        if (!plugin.getConfig().isList(path)) return List.of("invalid-prerequisite");
+        List<?> configured = plugin.getConfig().getList(path);
+        if (configured == null || configured.stream().anyMatch(value -> !(value instanceof String)))
+            return List.of("invalid-prerequisite");
+        return plugin.getConfig().getStringList(path);
+    }
+
+    public boolean isUnlocked(ItemStack item, PickaxeEnchantment enchantment) {
+        return isExoPickaxe(item) && PickaxeTreeRules.unlocked(enchantment, this::prerequisites,
+                node -> enchantmentLevel(item, node), this::maxEnchantmentLevel);
+    }
+
+    public int activeEnchantmentLevel(ItemStack item, PickaxeEnchantment enchantment) {
+        int current = enchantmentLevel(item, enchantment);
+        return current > 0 && isUnlocked(item, enchantment) ? Math.min(current, maxEnchantmentLevel(enchantment)) : 0;
+    }
+
+    public boolean canRemoveEnchantment(ItemStack item, PickaxeEnchantment enchantment) {
+        return isExoPickaxe(item) && enchantmentLevel(item, enchantment) > 0
+                && PickaxeTreeRules.canRemove(enchantment, this::prerequisites, node -> enchantmentLevel(item, node));
     }
 
     public long requiredExperience(int level) {
@@ -245,7 +273,8 @@ public final class PickaxeService {
 
     public boolean isReadyToEnchant(ItemStack item) {
         return isExoPickaxe(item)
-                && experience(item) >= requiredExperience(level(item));
+                && experience(item) >= requiredExperience(level(item))
+                && Arrays.stream(PickaxeEnchantment.values()).anyMatch(e -> canUpgrade(item, e));
     }
 
     /**
@@ -405,10 +434,8 @@ public final class PickaxeService {
                 )
         );
 
-        long updatedExperience = Math.min(
-                required,
-                currentExperience + Math.max(0L, experienceAmount)
-        );
+        long updatedExperience = currentExperience >= required ? currentExperience : currentExperience
+                + Math.min(required - currentExperience, Math.max(0L, experienceAmount));
 
         data.set(
                 experienceKey,
@@ -424,7 +451,7 @@ public final class PickaxeService {
         item.setItemMeta(meta);
         updateLore(item);
 
-        if (currentExperience < required && updatedExperience >= required) {
+        if (currentExperience < required && updatedExperience >= required && isReadyToEnchant(item)) {
             showReadyToEnchantTitle(player);
         }
     }
@@ -440,7 +467,7 @@ public final class PickaxeService {
             PickaxeEnchantment enchantment,
             boolean success
     ) {
-        if (!isExoPickaxe(item)) {
+        if (!isReadyToEnchant(item) || !canUpgrade(item, enchantment)) {
             return;
         }
 
@@ -526,7 +553,7 @@ public final class PickaxeService {
             PickaxeEnchantment enchantment,
             int levels
     ) {
-        if (!isExoPickaxe(item) || enchantment == null || levels <= 0) {
+        if (levels <= 0 || !canUpgrade(item, enchantment)) {
             return 0;
         }
 
@@ -537,7 +564,7 @@ public final class PickaxeService {
 
         int current = enchantmentLevel(item, enchantment);
         int maximum = maxEnchantmentLevel(enchantment);
-        int updated = Math.min(maximum, current + levels);
+        int updated = (int) Math.min(maximum, (long) current + levels);
         int added = updated - current;
 
         if (added <= 0) {
@@ -603,7 +630,7 @@ public final class PickaxeService {
             if (enchantmentLevel > 0) {
                 enchantmentLore.add(
                         color(
-                                "&7"
+                                enchantment.tier().color().toString()
                                         + enchantment.displayName()
                                         + ": &b"
                                         + enchantmentLevel
@@ -618,7 +645,7 @@ public final class PickaxeService {
             lore.addAll(enchantmentLore);
         }
 
-        if (currentExperience >= requiredExperience) {
+        if (isReadyToEnchant(item)) {
             lore.add("");
             lore.add(color("&a&lREADY TO ENCHANT"));
             lore.add(
@@ -676,8 +703,14 @@ public final class PickaxeService {
     public void setEnchantmentLevel(ItemStack item, PickaxeEnchantment enchantment, int level) {
         if (item == null || enchantment == null || !isExoPickaxe(item)) return;
         ItemMeta meta = item.getItemMeta(); if (meta == null) return;
-        if (level <= 0) meta.getPersistentDataContainer().remove(enchantmentKeys.get(enchantment));
-        else meta.getPersistentDataContainer().set(enchantmentKeys.get(enchantment), PersistentDataType.INTEGER, Math.min(maxEnchantmentLevel(enchantment), level));
+        if (level <= 0) {
+            if (!canRemoveEnchantment(item, enchantment)) return;
+            meta.getPersistentDataContainer().remove(enchantmentKeys.get(enchantment));
+        } else {
+            int current = enchantmentLevel(item, enchantment);
+            if (level <= current || !canUpgrade(item, enchantment)) return;
+            meta.getPersistentDataContainer().set(enchantmentKeys.get(enchantment), PersistentDataType.INTEGER, Math.min(maxEnchantmentLevel(enchantment), level));
+        }
         item.setItemMeta(meta); updateLore(item);
     }
 

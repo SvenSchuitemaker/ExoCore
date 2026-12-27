@@ -231,8 +231,8 @@ public final class ProfileService {
 
         String configuredMessage =
                 plugin.getConfig().getString(
-                        "pickaxe-enchantments.credit-finder.message",
-                        "&6&lCREDIT FINDER &8» "
+                        "pickaxe-enchantments.credit-pulse.message",
+                        "&6&lCREDIT PULSE &8» "
                                 + "&7You found &6{amount} Credits&7!"
                 );
 

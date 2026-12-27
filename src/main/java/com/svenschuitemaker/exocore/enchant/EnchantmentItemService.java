@@ -39,7 +39,7 @@ public final class EnchantmentItemService {
     public ItemStack createStored(CustomEnchantment enchantment,int level){
         ItemStack item=new ItemStack(Material.ENCHANTED_BOOK); ItemMeta meta=item.getItemMeta();
         meta.setDisplayName(color("&d&lStored Enchantment"));
-        meta.getPersistentDataContainer().set(storedKindKey,PersistentDataType.STRING,enchantment instanceof PickaxeEnchantment?"pickaxe":"equipment");
+        meta.getPersistentDataContainer().set(storedKindKey,PersistentDataType.STRING,enchantment instanceof PickaxeEnchantment?"pickaxe-tree-v1":"equipment");
         meta.getPersistentDataContainer().set(storedEnchantKey,PersistentDataType.STRING,enchantment.key());
         meta.getPersistentDataContainer().set(storedLevelKey,PersistentDataType.INTEGER,Math.max(1,level));
         meta.setLore(List.of(color("&7"+enchantment.displayName()+" &d"+level),"",color("&7Apply to compatible Exo equipment.")));
@@ -48,7 +48,7 @@ public final class EnchantmentItemService {
     public boolean isStored(ItemStack item){return storedEnchantment(item)!=null;}
     public CustomEnchantment storedEnchantment(ItemStack item){
         if(item==null||!item.hasItemMeta())return null; var p=item.getItemMeta().getPersistentDataContainer(); String kind=p.get(storedKindKey,PersistentDataType.STRING), key=p.get(storedEnchantKey,PersistentDataType.STRING); if(kind==null||key==null)return null;
-        if(kind.equals("pickaxe"))for(PickaxeEnchantment e:PickaxeEnchantment.values())if(e.key().equalsIgnoreCase(key))return e;
+        if(kind.equals("pickaxe-tree-v1"))for(PickaxeEnchantment e:PickaxeEnchantment.values())if(e.key().equalsIgnoreCase(key))return e;
         if(kind.equals("equipment"))for(EquipmentEnchantment e:EquipmentEnchantment.values())if(e.key().equalsIgnoreCase(key))return e;
         return null;
     }

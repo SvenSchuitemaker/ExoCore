@@ -1708,6 +1708,7 @@ public final class EnchantmentPitService {
 
                 List<CustomEnchantment> successful = new ArrayList<>();
                 for (CustomEnchantment enchantment : selected) {
+                        if (enchantment instanceof PickaxeEnchantment p && !pickaxeService.canUpgrade(session.pickaxe(), p)) continue;
                         int currentLevel = enchantmentLevel(session.pickaxe(), enchantment);
                         double rate = effectiveSuccessRate(session, enchantment, currentLevel);
                         boolean success = selected.size() == 1
@@ -2053,17 +2054,22 @@ public final class EnchantmentPitService {
         private void handleUtilitySelection(Player player,PitSession session,CustomEnchantment enchantment){
                 int level=enchantmentLevel(session.pickaxe(),enchantment); if(level<=0)return;
                 setEnchantmentLevel(session.pickaxe(),enchantment,0);
+                if(enchantmentLevel(session.pickaxe(),enchantment)>0) {
+                        player.sendMessage(color("&cRemove dependent enchantments first."));
+                        showExistingEnchantments(player,session);
+                        return;
+                }
                 if(session.utilityMode()==UtilityMode.EXTRACT){ItemStack stored=enchantmentItemService.createStored(enchantment,level);Map<Integer,ItemStack> overflow=player.getInventory().addItem(stored);overflow.values().forEach(i->player.getWorld().dropItemNaturally(player.getLocation(),i));player.sendTitle(color("&b&lENCHANTMENT EXTRACTED"),color("&7"+enchantment.displayName()+" "+level),5,50,10);}else player.sendTitle(color("&d&lENCHANTMENT REMOVED"),color("&7"+enchantment.displayName()),5,50,10);
                 finishSession(player,session);
         }
 
-        private List<CustomEnchantment> existingEnchantments(ItemStack item){List<CustomEnchantment> result=new ArrayList<>();for(PickaxeEnchantment e:PickaxeEnchantment.values())if(enchantmentLevel(item,e)>0)result.add(e);for(EquipmentEnchantment e:EquipmentEnchantment.values())if(enchantmentLevel(item,e)>0)result.add(e);return result;}
+        private List<CustomEnchantment> existingEnchantments(ItemStack item){List<CustomEnchantment> result=new ArrayList<>();for(PickaxeEnchantment e:PickaxeEnchantment.values())if(pickaxeService.canRemoveEnchantment(item,e))result.add(e);for(EquipmentEnchantment e:EquipmentEnchantment.values())if(enchantmentLevel(item,e)>0)result.add(e);return result;}
         private void setEnchantmentLevel(ItemStack item,CustomEnchantment e,int level){if(e instanceof PickaxeEnchantment p)pickaxeService.setEnchantmentLevel(item,p,level);else if(e instanceof EquipmentEnchantment q)equipmentService.setEnchantmentLevel(item,q,level);}
         private int pity(ItemStack item){return pickaxeService.isExoPickaxe(item)?pickaxeService.pity(item):equipmentService.pity(item);}
         private void setPity(ItemStack item,int value){if(pickaxeService.isExoPickaxe(item))pickaxeService.setPity(item,value);else equipmentService.setPity(item,value);}
-        private EnchantmentRarity rarity(CustomEnchantment enchantment){String base=(enchantment instanceof PickaxeEnchantment?"pickaxe-enchantments.":"equipment-enchantments.")+enchantment.key()+".rarity";return EnchantmentRarity.parse(plugin.getConfig().getString(base,"common"));}
+        private EnchantmentRarity rarity(CustomEnchantment enchantment){if(enchantment instanceof PickaxeEnchantment p)return p.tier();String base=(enchantment instanceof PickaxeEnchantment?"pickaxe-enchantments.":"equipment-enchantments.")+enchantment.key()+".rarity";return EnchantmentRarity.parse(plugin.getConfig().getString(base,"common"));}
         private double raritySuccessModifier(CustomEnchantment e){EnchantmentRarity r=rarity(e);return plugin.getConfig().getDouble("enchantment-rarities."+r.key()+".success-rate-modifier",r.defaultSuccessModifier());}
-        private List<CustomEnchantment> weightedOrder(List<CustomEnchantment> source){List<CustomEnchantment> pool=new ArrayList<>(source),result=new ArrayList<>();while(!pool.isEmpty()){int total=0;for(CustomEnchantment e:pool){EnchantmentRarity r=rarity(e);double multi=(r==EnchantmentRarity.EPIC||r==EnchantmentRarity.LEGENDARY||r==EnchantmentRarity.MYTHIC)?forgeEventService.highRarityMultiplier():1.0D;total+=Math.max(1,(int)Math.round(plugin.getConfig().getInt("enchantment-rarities."+r.key()+".weight",r.defaultWeight())*multi));}int roll=ThreadLocalRandom.current().nextInt(Math.max(1,total));CustomEnchantment chosen=pool.get(0);for(CustomEnchantment e:pool){EnchantmentRarity r=rarity(e);double multi=(r==EnchantmentRarity.EPIC||r==EnchantmentRarity.LEGENDARY||r==EnchantmentRarity.MYTHIC)?forgeEventService.highRarityMultiplier():1.0D;roll-=Math.max(1,(int)Math.round(plugin.getConfig().getInt("enchantment-rarities."+r.key()+".weight",r.defaultWeight())*multi));if(roll<0){chosen=e;break;}}result.add(chosen);pool.remove(chosen);}return result;}
+        private List<CustomEnchantment> weightedOrder(List<CustomEnchantment> source){List<CustomEnchantment> pool=new ArrayList<>(source),result=new ArrayList<>();while(!pool.isEmpty()){int total=0;for(CustomEnchantment e:pool){EnchantmentRarity r=rarity(e);double multi=(r==EnchantmentRarity.EPIC||r==EnchantmentRarity.ULTIMATE||r==EnchantmentRarity.LEGENDARY||r==EnchantmentRarity.MYTHIC||r==EnchantmentRarity.GODLY)?forgeEventService.highRarityMultiplier():1.0D;total+=Math.max(1,(int)Math.round(plugin.getConfig().getInt("enchantment-rarities."+r.key()+".weight",r.defaultWeight())*multi));}int roll=ThreadLocalRandom.current().nextInt(Math.max(1,total));CustomEnchantment chosen=pool.get(0);for(CustomEnchantment e:pool){EnchantmentRarity r=rarity(e);double multi=(r==EnchantmentRarity.EPIC||r==EnchantmentRarity.ULTIMATE||r==EnchantmentRarity.LEGENDARY||r==EnchantmentRarity.MYTHIC||r==EnchantmentRarity.GODLY)?forgeEventService.highRarityMultiplier():1.0D;roll-=Math.max(1,(int)Math.round(plugin.getConfig().getInt("enchantment-rarities."+r.key()+".weight",r.defaultWeight())*multi));if(roll<0){chosen=e;break;}}result.add(chosen);pool.remove(chosen);}return result;}
 
         public void cancelSession(Player player, boolean returnPickaxe) {
                 PitSession session = sessions.remove(player.getUniqueId());

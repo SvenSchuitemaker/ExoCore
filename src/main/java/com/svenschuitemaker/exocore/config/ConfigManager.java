@@ -20,6 +20,7 @@ public final class ConfigManager {
 
     public static final String MAIN = "config.yml";
     public static final String PICKAXE = "pickaxe.yml";
+    public static final String PICKAXE_TREE = "pickaxe-tree.yml";
     public static final String ENCHANTING = "enchanting.yml";
     public static final String EQUIPMENT = "equipment.yml";
     public static final String MINING_EVENTS = "mining-events.yml";
@@ -34,6 +35,7 @@ public final class ConfigManager {
 
     public void loadAll() {
         ensureResource(PICKAXE);
+        ensureResource(PICKAXE_TREE);
         ensureResource(ENCHANTING);
         ensureResource(EQUIPMENT);
         ensureResource(MINING_EVENTS);
@@ -47,6 +49,7 @@ public final class ConfigManager {
 
         files.put(MAIN, YamlConfiguration.loadConfiguration(file(MAIN)));
         files.put(PICKAXE, YamlConfiguration.loadConfiguration(file(PICKAXE)));
+        files.put(PICKAXE_TREE, YamlConfiguration.loadConfiguration(file(PICKAXE_TREE)));
         files.put(ENCHANTING, YamlConfiguration.loadConfiguration(file(ENCHANTING)));
         files.put(EQUIPMENT, YamlConfiguration.loadConfiguration(file(EQUIPMENT)));
         files.put(MINING_EVENTS, YamlConfiguration.loadConfiguration(file(MINING_EVENTS)));
@@ -58,6 +61,14 @@ public final class ConfigManager {
         mergeInto(combined, files.get(EQUIPMENT));
         mergeInto(combined, files.get(MINING_EVENTS));
         mergeInto(combined, files.get(GLOBAL_MODIFIERS));
+        // Ignore the old enchant section without deleting the server's original file.
+        combined.set("pickaxe-enchantments", null);
+        try (var stream = plugin.getResource(PICKAXE_TREE)) {
+            if (stream != null) mergeInto(combined, YamlConfiguration.loadConfiguration(new java.io.InputStreamReader(stream, java.nio.charset.StandardCharsets.UTF_8)));
+        } catch (IOException e) {
+            throw new IllegalStateException("Could not load default pickaxe tree", e);
+        }
+        mergeInto(combined, files.get(PICKAXE_TREE));
     }
 
     public FileConfiguration get(String fileName) {

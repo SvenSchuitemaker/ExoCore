@@ -61,7 +61,7 @@ public final class EnchantmentRegistry {
                             enchantment.displayName(),
                             enchantment.icon(),
                             maxLevel,
-                            pickaxeDescription(enchantment),
+                            enchantment.description(),
                             EnumSet.of(
                                     EnchantmentCategory.PICKAXE
                             )
@@ -664,51 +664,6 @@ public final class EnchantmentRegistry {
                 "A dangerous fall can teleport the player forward and reduce damage.",
                 EnchantmentCategory.BOOTS
         );
-    }
-
-    private String pickaxeDescription(
-            PickaxeEnchantment enchantment
-    ) {
-        return switch (enchantment) {
-            case FORTUNE ->
-                    "Provides a chance to receive additional ore drops.";
-
-            case EFFICIENCY ->
-                    "Improves mining speed while using the Exo Pickaxe.";
-
-            case GEM_FINDER ->
-                    "Provides a chance to discover valuable bonus gems.";
-
-            case AUTO_SMELT ->
-                    "Can automatically convert mined ores into smelted rewards.";
-
-            case EXPERIENCE_BOOST ->
-                    "Increases Mining XP gained from mine nodes.";
-
-            case CREDIT_FINDER ->
-                    "Provides a rare chance to find extra Credits while mining.";
-
-            case EXPLOSIVE ->
-                    "Can break multiple valid mine nodes around the target block.";
-
-            case LASER ->
-                    "Can mine a line of valid nodes in front of the player.";
-
-            case JACKHAMMER ->
-                    "Can mine a vertical column of valid nodes.";
-
-            case DRILL ->
-                    "Can mine a tunnel of valid nodes in the targeted direction.";
-
-            case LUCKY_MINER ->
-                    "Provides a chance to receive extra mining rewards.";
-
-            case ENERGY_SURGE ->
-                    "Can temporarily provide a powerful mining speed boost.";
-
-            case TREASURE_HUNTER ->
-                    "Provides a rare chance to discover valuable treasure.";
-        };
     }
 
     private void add(
